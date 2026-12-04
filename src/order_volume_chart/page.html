@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Lay out the UTC period form and the server-rendered chart. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order volume</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 1rem/1.5 system-ui, sans-serif;
+      color: #172941;
+      background: #edf2f7;
+    }
+    body { margin: 0; }
+    main { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem); }
+    header {
+      background: #17314f;
+      color: #fff;
+      border-radius: 1rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+    }
+    h1, h2, p, dl, dd { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; }
+    h2 { font-size: 1.25rem; letter-spacing: -.02em; }
+    header p { color: #d3e2f2; }
+    form, .results { background: white; border: 1px solid #d5e0eb; border-radius: 1rem; }
+    form { margin: 1rem 0; padding: 1.25rem; }
+    .fields { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    label { display: grid; gap: .25rem; flex: 1 1 9rem; font-size: .875rem; font-weight: 650; }
+    label:has(input) { flex-basis: 12rem; }
+    input, select, button { font: inherit; border-radius: .45rem; min-height: 2.5rem; }
+    input, select { box-sizing: border-box; border: 1px solid #8195ac; padding: .3rem .6rem; color: inherit; }
+    button { border: 0; background: #2056a6; color: white; padding: .4rem 1rem; font-weight: 650; cursor: pointer; }
+    button:hover { background: #174783; }
+    :focus-visible { outline: 2px solid #2056a6; outline-offset: 3px; }
+    .error { margin-top: .75rem; color: #9c2525; }
+    .results { padding: clamp(1rem, 4vw, 1.5rem); }
+    .results-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .period, dt, summary span { color: #435a74; font-size: .875rem; }
+    time { white-space: nowrap; }
+    dl { display: flex; gap: 1.5rem; }
+    dd { font-weight: 750; font-size: 1.25rem; }
+    .plot { height: 12rem; margin-top: 1.25rem; display: flex; gap: .55rem; }
+    .axis { display: flex; flex-direction: column; justify-content: space-between; color: #435a74; font-size: .8rem; }
+    .bars { flex: 1; display: flex; align-items: end; gap: clamp(1px, .35vw, 4px); min-width: 0;
+      border-block: 1px solid #c5d3e2; background: #f4f8fc; }
+    .bars span { flex: 1 1 0; min-width: 0; height: var(--height); min-height: 1px;
+      background: #316cc2; border-radius: 3px 3px 0 0; }
+    .period { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem;
+      margin: .35rem 0 1.25rem; }
+    details { border-top: 1px solid #d5e0eb; }
+    summary { padding-top: .85rem; cursor: pointer; font-weight: 650; }
+    summary span { margin-left: .5rem; font-weight: 400; }
+    .table-scroll { overflow: auto; max-height: 22rem; margin-top: .5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
+    th { position: sticky; top: 0; background: #f0f5fb; text-align: left; }
+    th, td { padding: .45rem .6rem; border-bottom: 1px solid #dfe7ef; }
+    th:last-child, td:last-child { text-align: right; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Order volume</h1>
+      <p>Archive cutoff $cutoff UTC</p>
+    </header>
+    <form method="get" action="/" aria-label="Chart period and step">
+      <div class="fields">
+        <label for="start">Start (UTC)
+          <input type="datetime-local" id="start" name="start" value="$start" required>
+        </label>
+        <label for="end">End (UTC, exclusive)
+          <input type="datetime-local" id="end" name="end" value="$end" required>
+        </label>
+        <label for="step">Step
+          <select id="step" name="step">$options</select>
+        </label>
+        <button type="submit">Update chart</button>
+      </div>
+      $error
+    </form>
+    $chart
+  </main>
+</body>
+</html>

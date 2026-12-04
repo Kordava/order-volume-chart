@@ -1,0 +1,7 @@
+order_id,ordered_at_utc
+before-period,2026-01-01T23:57:59Z
+period-start,2026-01-01T23:58:00Z
+before-cutoff,2026-01-02T00:16:59Z
+at-cutoff,2026-01-02T00:17:00Z
+after-cutoff,2026-01-02T00:18:00Z
+period-end,2026-01-02T00:20:00Z
